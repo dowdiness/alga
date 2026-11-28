@@ -320,7 +320,7 @@ pub fn[G : DirectedGraph] toposort_subset(
   let unique : Array[Int32] = []
   for v in vertices {
     if !subset.contains(v) && VertexSet::has_vertex(graph, v) {
-      subset.add(v)
+      subset.insert(v)
       unique.push(v)
     }
   }

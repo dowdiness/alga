@@ -9,9 +9,9 @@ import {
 }
 
 // Values
-pub fn[G : Successors, Acc] bfs_fold(G, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
+pub fn[G : Successors, Acc] bfs_fold(G, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
 
-pub fn[G : DirectedGraph, Acc] bfs_fold_multi(G, Array[Int], Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
+pub fn[G : DirectedGraph, Acc] bfs_fold_multi(G, Array[Int32], Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
 
 pub fn[G : DirectedGraph] check_conformance(G) -> Array[String]
 
@@ -19,80 +19,80 @@ pub fn[G : DirectedGraph + Predecessors] check_predecessors_conformance(G) -> Ar
 
 pub fn[G : DirectedGraph] dfs_events(G) -> Iter[DfsEvent]
 
-pub fn[G : Successors, Acc] dfs_fold(G, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
+pub fn[G : Successors, Acc] dfs_fold(G, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
 
-pub fn[G : DirectedGraph, Acc] dfs_fold_multi(G, Array[Int], Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
+pub fn[G : DirectedGraph, Acc] dfs_fold_multi(G, Array[Int32], Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
 
-pub fn[G : DirectedGraph] find_cycle(G) -> Array[Int]?
+pub fn[G : DirectedGraph] find_cycle(G) -> Array[Int32]?
 
-pub fn[B] foldg(Graph, B, (Int) -> B, (B, B) -> B, (B, B) -> B) -> B
+pub fn[B] foldg(Graph, B, (Int32) -> B, (B, B) -> B, (B, B) -> B) -> B
 
-pub fn[B] foldg_iter(Graph, B, (Int) -> B, (B, B) -> B, (B, B) -> B) -> B
+pub fn[B] foldg_iter(Graph, B, (Int32) -> B, (B, B) -> B, (B, B) -> B) -> B
 
 pub fn[G : DirectedGraph] has_cycle(G) -> Bool
 
-pub fn[G : DirectedGraph] indegree(G, Int) -> Int
+pub fn[G : DirectedGraph] indegree(G, Int32) -> Int32
 
-pub fn[G : DirectedGraph] is_reachable(G, Int, Int) -> Bool
+pub fn[G : DirectedGraph] is_reachable(G, Int32, Int32) -> Bool
 
-pub fn[G : DirectedGraph + Predecessors] kosaraju_scc(G) -> Array[Array[Int]]
+pub fn[G : DirectedGraph + Predecessors] kosaraju_scc(G) -> Array[Array[Int32]]
 
-pub fn[G : Successors] outdegree(G, Int) -> Int
+pub fn[G : Successors] outdegree(G, Int32) -> Int32
 
-pub fn[G : Successors] reachable(G, Int) -> Array[Int]
+pub fn[G : Successors] reachable(G, Int32) -> Array[Int32]
 
-pub fn[G : DirectedGraph] reachable_multi(G, Array[Int]) -> Array[Int]
+pub fn[G : DirectedGraph] reachable_multi(G, Array[Int32]) -> Array[Int32]
 
 pub fn[G] reversed(G) -> Reversed[G]
 
-pub fn[G : DirectedGraph] tarjan_scc(G) -> Array[Array[Int]]
+pub fn[G : DirectedGraph] tarjan_scc(G) -> Array[Array[Int32]]
 
-pub fn[G : DirectedGraph] topo_levels(G) -> Map[Int, Int]?
+pub fn[G : DirectedGraph] topo_levels(G) -> Map[Int32, Int32]?
 
-pub fn[G : DirectedGraph] toposort(G) -> Array[Int]?
+pub fn[G : DirectedGraph] toposort(G) -> Array[Int32]?
 
-pub fn[G : DirectedGraph] toposort_or_cycle(G) -> Result[Array[Int], Array[Int]]
+pub fn[G : DirectedGraph] toposort_or_cycle(G) -> Result[Array[Int32], Array[Int32]]
 
-pub fn[G : DirectedGraph] toposort_subset(G, Array[Int]) -> Array[Int]?
+pub fn[G : DirectedGraph] toposort_subset(G, Array[Int32]) -> Array[Int32]?
 
-pub fn[G : DirectedGraph] would_create_cycle(G, Int, Int) -> Bool
+pub fn[G : DirectedGraph] would_create_cycle(G, Int32, Int32) -> Bool
 
 // Errors
 
 // Types and methods
 pub struct AdjacencyMap {
-  adjacency : Map[Int, Array[Int]]
-  predecessors : Map[Int, Array[Int]]
+  adjacency : Map[Int32, Array[Int32]]
+  predecessors : Map[Int32, Array[Int32]]
 }
-pub fn[Acc] AdjacencyMap::bfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
-pub fn AdjacencyMap::condensation(Self) -> (Self, Map[Int, Int])
+pub fn[Acc] AdjacencyMap::bfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
+pub fn AdjacencyMap::condensation(Self) -> (Self, Map[Int32, Int32])
 pub fn AdjacencyMap::connect(Self, Self) -> Self
-pub fn[Acc] AdjacencyMap::dfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
-pub fn AdjacencyMap::each_successor(Self, Int, (Int) -> Unit) -> Unit
-pub fn AdjacencyMap::each_vertex(Self, (Int) -> Unit) -> Unit
-pub fn AdjacencyMap::edge(Int, Int) -> Self
-pub fn AdjacencyMap::edge_count(Self) -> Int
-pub fn AdjacencyMap::edge_list(Self) -> Array[(Int, Int)]
+pub fn[Acc] AdjacencyMap::dfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
+pub fn AdjacencyMap::each_successor(Self, Int32, (Int32) -> Unit) -> Unit
+pub fn AdjacencyMap::each_vertex(Self, (Int32) -> Unit) -> Unit
+pub fn AdjacencyMap::edge(Int32, Int32) -> Self
+pub fn AdjacencyMap::edge_count(Self) -> Int32
+pub fn AdjacencyMap::edge_list(Self) -> Array[(Int32, Int32)]
 pub fn AdjacencyMap::empty() -> Self
 pub fn AdjacencyMap::equal(Self, Self) -> Bool
-pub fn AdjacencyMap::from_edges(Array[(Int, Int)]) -> Self
-pub fn AdjacencyMap::has_edge(Self, Int, Int) -> Bool
-pub fn AdjacencyMap::has_vertex(Self, Int) -> Bool
-pub fn AdjacencyMap::iter(Self) -> Iter[Int]
+pub fn AdjacencyMap::from_edges(Array[(Int32, Int32)]) -> Self
+pub fn AdjacencyMap::has_edge(Self, Int32, Int32) -> Bool
+pub fn AdjacencyMap::has_vertex(Self, Int32) -> Bool
+pub fn AdjacencyMap::iter(Self) -> Iter[Int32]
 pub fn AdjacencyMap::not_equal(Self, Self) -> Bool
 pub fn AdjacencyMap::output(Self, &Logger) -> Unit
 pub fn AdjacencyMap::overlay(Self, Self) -> Self
-pub fn AdjacencyMap::predecessors(Self, Int) -> Iter[Int]
+pub fn AdjacencyMap::predecessors(Self, Int32) -> Iter[Int32]
 pub fn AdjacencyMap::remove_self_loops(Self) -> Self
-pub fn AdjacencyMap::scc(Self) -> Array[Array[Int]]
-pub fn AdjacencyMap::successor_list(Self, Int) -> Array[Int]
-pub fn AdjacencyMap::successors(Self, Int) -> Iter[Int]
+pub fn AdjacencyMap::scc(Self) -> Array[Array[Int32]]
+pub fn AdjacencyMap::successor_list(Self, Int32) -> Array[Int32]
+pub fn AdjacencyMap::successors(Self, Int32) -> Iter[Int32]
 pub fn AdjacencyMap::to_repr(Self) -> @debug.Repr
 pub fn AdjacencyMap::to_string(Self) -> String
 pub fn AdjacencyMap::transpose(Self) -> Self
-pub fn AdjacencyMap::vertex(Int) -> Self
-pub fn AdjacencyMap::vertex_count(Self) -> Int
-pub fn AdjacencyMap::vertex_list(Self) -> Array[Int]
+pub fn AdjacencyMap::vertex(Int32) -> Self
+pub fn AdjacencyMap::vertex_count(Self) -> Int32
+pub fn AdjacencyMap::vertex_list(Self) -> Array[Int32]
 pub impl DirectedGraph for AdjacencyMap
 pub impl GraphSym for AdjacencyMap
 pub impl Predecessors for AdjacencyMap
@@ -103,31 +103,31 @@ pub impl Show for AdjacencyMap
 pub impl @debug.Debug for AdjacencyMap
 
 pub struct DenseGraph {
-  successors : Array[Array[Int]]
-  predecessors : Array[Array[Int]]
+  successors : Array[Array[Int32]]
+  predecessors : Array[Array[Int32]]
 }
-pub fn[Acc] DenseGraph::bfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
+pub fn[Acc] DenseGraph::bfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
 pub fn DenseGraph::dfs_events(Self) -> Iter[DfsEvent]
-pub fn[Acc] DenseGraph::dfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
-pub fn DenseGraph::each_successor(Self, Int, (Int) -> Unit) -> Unit
-pub fn DenseGraph::each_vertex(Self, (Int) -> Unit) -> Unit
+pub fn[Acc] DenseGraph::dfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
+pub fn DenseGraph::each_successor(Self, Int32, (Int32) -> Unit) -> Unit
+pub fn DenseGraph::each_vertex(Self, (Int32) -> Unit) -> Unit
 pub fn DenseGraph::from_adjacency_map(AdjacencyMap) -> Self
-pub fn DenseGraph::from_edges(Int, Array[(Int, Int)]) -> Self
+pub fn DenseGraph::from_edges(Int32, Array[(Int32, Int32)]) -> Self
 pub fn DenseGraph::has_cycle(Self) -> Bool
-pub fn DenseGraph::has_vertex(Self, Int) -> Bool
-pub fn DenseGraph::is_reachable_gen(Self, Int, Int, FixedArray[Int], Int) -> Bool
-pub fn DenseGraph::iter(Self) -> Iter[Int]
+pub fn DenseGraph::has_vertex(Self, Int32) -> Bool
+pub fn DenseGraph::is_reachable_gen(Self, Int32, Int32, FixedArray[Int32], Int32) -> Bool
+pub fn DenseGraph::iter(Self) -> Iter[Int32]
 pub fn DenseGraph::output(Self, &Logger) -> Unit
-pub fn DenseGraph::predecessors(Self, Int) -> Iter[Int]
-pub fn DenseGraph::reachable(Self, Int) -> Array[Int]
-pub fn DenseGraph::reachable_gen(Self, Int, FixedArray[Int], Int) -> Array[Int]
-pub fn DenseGraph::scc(Self) -> Array[Array[Int]]
-pub fn DenseGraph::successors(Self, Int) -> Iter[Int]
+pub fn DenseGraph::predecessors(Self, Int32) -> Iter[Int32]
+pub fn DenseGraph::reachable(Self, Int32) -> Array[Int32]
+pub fn DenseGraph::reachable_gen(Self, Int32, FixedArray[Int32], Int32) -> Array[Int32]
+pub fn DenseGraph::scc(Self) -> Array[Array[Int32]]
+pub fn DenseGraph::successors(Self, Int32) -> Iter[Int32]
 pub fn DenseGraph::to_repr(Self) -> @debug.Repr
 pub fn DenseGraph::to_string(Self) -> String
-pub fn DenseGraph::toposort(Self) -> Array[Int]?
+pub fn DenseGraph::toposort(Self) -> Array[Int32]?
 pub fn DenseGraph::transpose(Self) -> Self
-pub fn DenseGraph::vertex_count(Self) -> Int
+pub fn DenseGraph::vertex_count(Self) -> Int32
 pub impl DirectedGraph for DenseGraph
 pub impl Predecessors for DenseGraph
 pub impl Successors for DenseGraph
@@ -135,43 +135,44 @@ pub impl VertexSet for DenseGraph
 pub impl Show for DenseGraph
 pub impl @debug.Debug for DenseGraph
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DfsEvent {
-  Discover(Int)
-  Finish(Int)
-  TreeEdge(Int, Int)
-  BackEdge(Int, Int)
-  CrossForwardEdge(Int, Int)
-} derive(Eq, @debug.Debug)
+  Discover(Int32)
+  Finish(Int32)
+  TreeEdge(Int32, Int32)
+  BackEdge(Int32, Int32)
+  CrossForwardEdge(Int32, Int32)
+}
 pub fn DfsEvent::equal(Self, Self) -> Bool
 pub fn DfsEvent::not_equal(Self, Self) -> Bool
 pub fn DfsEvent::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Graph {
   Empty
-  Vertex(Int)
+  Vertex(Int32)
   Overlay(Graph, Graph)
   Connect(Graph, Graph)
 }
-pub fn Graph::arbitrary(Int, @splitmix.RandomState) -> Self
-pub fn Graph::bind(Self, (Int) -> Self) -> Self
-pub fn Graph::circuit(Array[Int]) -> Self
-pub fn Graph::clique(Array[Int]) -> Self
+pub fn Graph::arbitrary(Int32, @splitmix.RandomState) -> Self
+pub fn Graph::bind(Self, (Int32) -> Self) -> Self
+pub fn Graph::circuit(Array[Int32]) -> Self
+pub fn Graph::clique(Array[Int32]) -> Self
 pub fn Graph::connect(Self, Self) -> Self
-pub fn Graph::edges(Array[(Int, Int)]) -> Self
+pub fn Graph::edges(Array[(Int32, Int32)]) -> Self
 pub fn Graph::empty() -> Self
-pub fn Graph::gmap(Self, (Int) -> Int) -> Self
-pub fn Graph::induce(Self, (Int) -> Bool) -> Self
+pub fn Graph::gmap(Self, (Int32) -> Int32) -> Self
+pub fn Graph::induce(Self, (Int32) -> Bool) -> Self
 pub fn Graph::output(Self, &Logger) -> Unit
 pub fn Graph::overlay(Self, Self) -> Self
-pub fn Graph::path(Array[Int]) -> Self
-pub fn Graph::remove_vertex(Self, Int) -> Self
+pub fn Graph::path(Array[Int32]) -> Self
+pub fn Graph::remove_vertex(Self, Int32) -> Self
 pub fn Graph::shrink(Self) -> Iter[Self]
-pub fn Graph::star(Int, Array[Int]) -> Self
+pub fn Graph::star(Int32, Array[Int32]) -> Self
 pub fn Graph::to_adjacency_map(Self) -> AdjacencyMap
 pub fn Graph::to_repr(Self) -> @debug.Repr
 pub fn Graph::to_string(Self) -> String
-pub fn Graph::vertex(Int) -> Self
-pub fn Graph::vertices(Array[Int]) -> Self
+pub fn Graph::vertex(Int32) -> Self
+pub fn Graph::vertices(Array[Int32]) -> Self
 pub impl GraphSym for Graph
 pub impl Show for Graph
 pub impl @debug.Debug for Graph
@@ -181,15 +182,15 @@ pub impl @shrink.Shrink for Graph
 pub struct Reversed[G] {
   graph : G
 }
-pub fn[G : Predecessors, Acc] Reversed::bfs_fold(Self[G], Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
-pub fn[G : Predecessors, Acc] Reversed::dfs_fold(Self[G], Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc
-pub fn[G : Predecessors] Reversed::each_successor(Self[G], Int, (Int) -> Unit) -> Unit
-pub fn[G : VertexSet] Reversed::each_vertex(Self[G], (Int) -> Unit) -> Unit
-pub fn[G : VertexSet] Reversed::has_vertex(Self[G], Int) -> Bool
-pub fn[G : VertexSet] Reversed::iter(Self[G]) -> Iter[Int]
-pub fn[G : Successors] Reversed::predecessors(Self[G], Int) -> Iter[Int]
-pub fn[G : Predecessors] Reversed::successors(Self[G], Int) -> Iter[Int]
-pub fn[G : VertexSet] Reversed::vertex_count(Self[G]) -> Int
+pub fn[G : Predecessors, Acc] Reversed::bfs_fold(Self[G], Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
+pub fn[G : Predecessors, Acc] Reversed::dfs_fold(Self[G], Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc
+pub fn[G : Predecessors] Reversed::each_successor(Self[G], Int32, (Int32) -> Unit) -> Unit
+pub fn[G : VertexSet] Reversed::each_vertex(Self[G], (Int32) -> Unit) -> Unit
+pub fn[G : VertexSet] Reversed::has_vertex(Self[G], Int32) -> Bool
+pub fn[G : VertexSet] Reversed::iter(Self[G]) -> Iter[Int32]
+pub fn[G : Successors] Reversed::predecessors(Self[G], Int32) -> Iter[Int32]
+pub fn[G : Predecessors] Reversed::successors(Self[G], Int32) -> Iter[Int32]
+pub fn[G : VertexSet] Reversed::vertex_count(Self[G]) -> Int32
 pub impl[G : VertexSet + Predecessors] DirectedGraph for Reversed[G]
 pub impl[G : Successors] Predecessors for Reversed[G]
 pub impl[G : Predecessors] Successors for Reversed[G]
@@ -203,25 +204,25 @@ pub(open) trait DirectedGraph : VertexSet + Successors {
 
 pub(open) trait GraphSym {
   fn empty() -> Self
-  fn vertex(Int) -> Self
+  fn vertex(Int32) -> Self
   fn overlay(Self, Self) -> Self
   fn connect(Self, Self) -> Self
 }
 
 pub(open) trait Predecessors {
-  fn predecessors(Self, Int) -> Iter[Int]
+  fn predecessors(Self, Int32) -> Iter[Int32]
 }
 
 pub(open) trait Successors {
-  fn successors(Self, Int) -> Iter[Int]
-  fn[Acc] dfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc = _
-  fn[Acc] bfs_fold(Self, Int, Acc, (Acc, Int) -> (Acc, Bool)) -> Acc = _
-  fn each_successor(Self, Int, (Int) -> Unit) -> Unit = _
+  fn successors(Self, Int32) -> Iter[Int32]
+  fn[Acc] dfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc = _
+  fn[Acc] bfs_fold(Self, Int32, Acc, (Acc, Int32) -> (Acc, Bool)) -> Acc = _
+  fn each_successor(Self, Int32, (Int32) -> Unit) -> Unit = _
 }
 
 pub(open) trait VertexSet {
-  fn iter(Self) -> Iter[Int]
-  fn each_vertex(Self, (Int) -> Unit) -> Unit = _
-  fn vertex_count(Self) -> Int = _
-  fn has_vertex(Self, Int) -> Bool = _
+  fn iter(Self) -> Iter[Int32]
+  fn each_vertex(Self, (Int32) -> Unit) -> Unit = _
+  fn vertex_count(Self) -> Int32 = _
+  fn has_vertex(Self, Int32) -> Bool = _
 }

@@ -59,7 +59,7 @@ pub fn DenseGraph::from_edges(
       )
     }
     if !seen[u].contains(v) {
-      seen[u].add(v)
+      seen[u].insert(v)
       succs[u].push(v)
       preds[v].push(u)
     }
@@ -411,7 +411,7 @@ pub fn DenseGraph::dfs_events(self : DenseGraph) -> Iter[DfsEvent] {
   let mut root_idx = 0
   // When set, the next event is Discover(v) and a frame is pushed.
   let mut enter_pending : Int32? = None
-  Iter::new(fn() {
+  Iter(fn() {
     while true {
       match enter_pending {
         Some(v) => {
