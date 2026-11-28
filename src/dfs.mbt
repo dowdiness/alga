@@ -148,7 +148,7 @@ pub fn[G : DirectedGraph, Acc] dfs_fold_multi(
   for i in (starts.length() - 1)>=..0 {
     let s = starts[i]
     if !seen.contains(s) && VertexSet::has_vertex(graph, s) {
-      seen.add(s)
+      seen.insert(s)
       stack.push(s)
     }
   }
@@ -215,6 +215,7 @@ pub fn[G : DirectedGraph] reachable_multi(
 ///
 /// Edge classification follows from the target vertex's color when the edge
 /// is examined: white → TreeEdge, gray → BackEdge, black → CrossForwardEdge.
+#derive(Eq, Debug)
 pub(all) enum DfsEvent {
   /// Vertex entered — pre-order. Vertex transitions white → gray.
   Discover(Int32)
@@ -226,7 +227,7 @@ pub(all) enum DfsEvent {
   BackEdge(Int32, Int32)
   /// (u, v): v is black (already finished). Merged forward + cross edges.
   CrossForwardEdge(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 /// DFS event iterator — classifies every edge and emits vertex enter/exit events.
@@ -258,7 +259,7 @@ pub fn[G : DirectedGraph] dfs_events(graph : G) -> Iter[DfsEvent] {
   let roots = VertexSet::iter(graph)
   // When set, the next event is Discover(v) and a frame is pushed.
   let mut enter_pending : Int32? = None
-  Iter::new(fn() {
+  Iter(fn() {
     while true {
       match enter_pending {
         Some(v) => {

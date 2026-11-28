@@ -69,11 +69,11 @@ pub fn[G : DirectedGraph] check_conformance(graph : G) -> Array[String] {
       // Duplicate — report once per offending vertex, then keep going so
       // downstream checks still run (membership remains correct).
       if !dup_reported.contains(v) {
-        dup_reported.add(v)
+        dup_reported.insert(v)
         violations.push("Law A: iter() yielded duplicate vertex \{v}")
       }
     } else {
-      iter_set.add(v)
+      iter_set.insert(v)
     }
   }
   // Law D: vertex_count agrees with the raw iter count. Defaults to
@@ -113,7 +113,7 @@ pub fn[G : DirectedGraph] check_conformance(graph : G) -> Array[String] {
       if succ_seen.contains(w) {
         violations.push("Law E: successors(\{v}) yielded duplicate vertex \{w}")
       } else {
-        succ_seen.add(w)
+        succ_seen.insert(w)
       }
       if !iter_set.contains(w) {
         violations.push(
@@ -196,7 +196,7 @@ pub fn[G : DirectedGraph + Predecessors] check_predecessors_conformance(
   let forward : @hashset.HashSet[(Int32, Int32)] = @hashset.HashSet([])
   for u in iter_list {
     for v in Successors::successors(graph, u) {
-      forward.add((u, v))
+      forward.insert((u, v))
     }
   }
   // Build backward edge set: (u, v) for u ∈ predecessors(v).
@@ -210,9 +210,9 @@ pub fn[G : DirectedGraph + Predecessors] check_predecessors_conformance(
           "Law E': predecessors(\{v}) yielded duplicate vertex \{u}",
         )
       } else {
-        pred_seen.add(u)
+        pred_seen.insert(u)
       }
-      backward.add((u, v))
+      backward.insert((u, v))
     }
   }
   // Law G: forward and backward edge sets must match.

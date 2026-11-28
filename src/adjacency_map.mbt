@@ -92,7 +92,7 @@ pub fn AdjacencyMap::from_edges(edges : Array[(Int32, Int32)]) -> AdjacencyMap {
         if set.contains(v) {
           false
         } else {
-          set.add(v)
+          set.insert(v)
           match m.get(u) {
             Some(arr) => arr.push(v)
             None => m[u] = [v]
@@ -101,7 +101,7 @@ pub fn AdjacencyMap::from_edges(edges : Array[(Int32, Int32)]) -> AdjacencyMap {
         }
       None => {
         let set : @hashset.HashSet[Int32] = @hashset.HashSet([])
-        set.add(v)
+        set.insert(v)
         seen[u] = set
         m[u] = [v]
         true
@@ -146,7 +146,7 @@ pub fn AdjacencyMap::overlay(
       m[k] = arr
       let set : @hashset.HashSet[Int32] = @hashset.HashSet([])
       for elem in arr {
-        set.add(elem)
+        set.insert(elem)
       }
       seen[k] = set
     }
@@ -163,7 +163,7 @@ pub fn AdjacencyMap::overlay(
           }
           for elem in v {
             if !set.contains(elem) {
-              set.add(elem)
+              set.insert(elem)
               existing.push(elem)
             }
           }
@@ -172,7 +172,7 @@ pub fn AdjacencyMap::overlay(
           m[k] = v.copy()
           let set : @hashset.HashSet[Int32] = @hashset.HashSet([])
           for elem in v {
-            set.add(elem)
+            set.insert(elem)
           }
           seen[k] = set
         }
@@ -225,11 +225,11 @@ pub fn AdjacencyMap::connect(
       }
       let set : @hashset.HashSet[Int32] = @hashset.HashSet([])
       for elem in current {
-        set.add(elem)
+        set.insert(elem)
       }
       for v in targets {
         if !set.contains(v) {
-          set.add(v)
+          set.insert(v)
           current.push(v)
         }
       }
