@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `moonbitlang/quickcheck/shrink` to `moonbitlang/core/quickcheck/shrink`.
   Consumers using the trait directly must update their imports and bounds.
 
+## [0.5.0] — 2026-10-26
+
 ### Changed
 
 - Upgrade `moonbitlang/quickcheck` from 0.14.0 to 0.15.0.
