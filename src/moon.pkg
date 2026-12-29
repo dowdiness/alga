@@ -10,8 +10,6 @@ import {
   "moonbitlang/quickcheck" @qc,
 }
 
-warnings = "-1-implicit_impl_as_method"
-
 import {
   "moonbitlang/core/test",
 } for "test"

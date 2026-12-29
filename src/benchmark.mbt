@@ -324,38 +324,15 @@ test "bench/transpose/1000" (b : @bench.T) {
 // Together they quantify how much overriding has_vertex matters.
 
 ///|
-/// Minimal DirectedGraph implementation for benchmarking defaults.
-/// Implements ONLY the two required methods (iter, successors)
-/// so that benchmarks measure the cost of the O(V) default fallback, with no
-/// O(1) override. Compare against AdjacencyMap and DenseGraph which override.
+/// Minimal VertexSet implementation: only the required `iter`, so `has_vertex`
+/// falls back to the O(V) default. AdjacencyMap and DenseGraph override it.
 priv struct BenchMinimalGraph {
-  edges : Array[Array[Int32]]
+  vertex_count : Int32
 }
 
 ///|
 impl VertexSet for BenchMinimalGraph with fn iter(self) {
-  (0).until(self.edges.length())
-}
-
-///|
-impl Successors for BenchMinimalGraph with fn successors(self, v) {
-  if v >= 0 && v < self.edges.length() {
-    self.edges[v].iter()
-  } else {
-    Iter::empty()
-  }
-}
-
-///|
-fn build_minimal_chain(n : Int32) -> BenchMinimalGraph {
-  let edges : Array[Array[Int32]] = Array::makei(n, fn(i) {
-    if i < n - 1 {
-      [i + 1]
-    } else {
-      []
-    }
-  })
-  { edges, }
+  (0).until(self.vertex_count)
 }
 
 ///|
@@ -373,7 +350,7 @@ test "bench/has_vertex/DenseGraph_1000" (b : @bench.T) {
 
 ///|
 test "bench/has_vertex/default_1000" (b : @bench.T) {
-  let g = build_minimal_chain(1000)
+  let g = BenchMinimalGraph::{ vertex_count: 1000, }
   b.bench(fn() { b.keep(VertexSet::has_vertex(g, 500)) })
 }
 
@@ -381,7 +358,7 @@ test "bench/has_vertex/default_1000" (b : @bench.T) {
 /// Measures the O(V) default vertex_count (iterates all vertices).
 /// Compare against AdjacencyMap::vertex_count which is O(1) via Map::length().
 test "bench/vertex_count/default_1000" (b : @bench.T) {
-  let g = build_minimal_chain(1000)
+  let g = BenchMinimalGraph::{ vertex_count: 1000, }
   b.bench(fn() { b.keep(VertexSet::vertex_count(g)) })
 }
 
